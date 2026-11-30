@@ -41,3 +41,11 @@ export function renderPlants(plants) {
     });
 }
 
+export function openPlantModal() {
+  const form = document.querySelector("#plant-dialog");
+  form.showModal()
+}
+export function closePlantModal() {
+  const form = document.querySelector("#plant-dialog");
+  form.close()
+}

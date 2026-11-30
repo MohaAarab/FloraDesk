@@ -1,6 +1,6 @@
 import { state } from "./state.js";
 import { getPlants } from "./inventory.js";
-import { renderPlants } from "./ui.js";
+import { renderPlants,openPlantModal,closePlantModal } from "./ui.js";
 
 async function init() {
     try {
@@ -16,3 +16,14 @@ async function init() {
 }
 
 init();
+
+
+
+const add_btn = document.querySelector("#btn-add-plant")
+add_btn.addEventListener("click", () => openPlantModal())
+
+const close_btn = document.querySelector("#btn-close-plant-dialog");
+close_btn.addEventListener('click', ()=> closePlantModal())
+
+const cancel_btn = document.querySelector("#btn-cancel-plant");
+cancel_btn.addEventListener('click', ()=> closePlantModal())
