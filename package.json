@@ -22,6 +22,7 @@
   "homepage": "https://github.com/MohaAarab/FloraDesk#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5"
   }
 }
