@@ -1,19 +1,170 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FloraDesk</title>
+
+    <meta name="description" content="FloraDesk - Gestion de pépinière et météo agricole">
+
+    <title>FloraDesk | Gestion de pépinière</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
     <link rel="stylesheet" href="./dist/output.css">
 </head>
-<body class="bg-background text-brand font-sans">
-    <h1 class="text-4xl font-bold text-green-600">
-        FloraDesk
-    </h1>
 
+<body class="bg-background text-brand font-sans">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="hidden lg:flex fixed inset-y-0 left-0 w-52 bg-surface
+                  border-r border-line flex-col p-4">
+
+        <!-- Logo -->
+        <a href="#dashboard" class="flex items-center gap-2 mb-10 px-2">
+            <i data-lucide="leaf" class="w-7 h-7" aria-hidden="true"></i>
+            <span class="text-xl font-semibold">FloraDesk</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Navigation principale"
+             class="flex flex-col gap-2 text-sm">
+
+            <a href="#dashboard"
+               class="flex items-center gap-3 p-3 bg-sage rounded-lg
+                      transition-colors">
+                <i data-lucide="house" class="w-5 h-5" aria-hidden="true"></i>
+                Tableau de bord
+            </a>
+
+            <a href="#inventory"
+               class="flex items-center gap-3 p-3 hover:bg-sage
+                      rounded-lg transition-colors">
+                <i data-lucide="package" class="w-5 h-5" aria-hidden="true"></i>
+                Inventaire
+            </a>
+
+            <a href="#weather"
+               class="flex items-center gap-3 p-3 hover:bg-sage
+                      rounded-lg transition-colors">
+                <i data-lucide="cloud-sun" class="w-5 h-5" aria-hidden="true"></i>
+                Météo agricole
+            </a>
+
+        </nav>
+
+        <!-- Sidebar footer -->
+        <footer class="mt-auto px-2 text-xs opacity-70">
+            FloraDesk © 2026
+        </footer>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="lg:ml-52 min-h-screen p-4 md:p-6 xl:p-8">
+
+        <!-- Dashboard header -->
+        <header id="dashboard" class="mb-6">
+
+            <!-- Dashboard title and add button -->
+
+        </header>
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+
+            <!-- KPI cards -->
+            <section id="kpis" aria-label="Indicateurs clés">
+
+                <!-- Total references -->
+
+                <!-- Total stock -->
+
+                <!-- Inventory value -->
+
+            </section>
+
+            <!-- Weather widget -->
+            <section id="weather"
+                     aria-label="Météo agricole"
+                     class="xl:col-span-2">
+
+                <!-- Weather image -->
+
+                <!-- City selection -->
+
+                <!-- Weather information -->
+
+                <!-- Agricultural advice -->
+
+            </section>
+
+        </div>
+
+        <!-- ================= INVENTORY ================= -->
+
+        <section id="inventory"
+                 aria-label="Inventaire des plantes"
+                 class="mt-6">
+
+            <!-- Inventory header -->
+
+            <!-- Inventory controls -->
+            <div id="inventory-controls">
+
+                <!-- Search input -->
+
+                <!-- Category filter -->
+
+                <!-- Sorting options -->
+
+            </div>
+
+            <!-- Dynamic plant cards -->
+            <div id="plant-grid"
+                 class="grid grid-cols-1 md:grid-cols-2
+                        xl:grid-cols-3 gap-4">
+
+                <!-- Plants rendered dynamically with JavaScript -->
+
+            </div>
+
+            <!-- Empty state -->
+
+            <!-- Loading state -->
+
+            <!-- Error state -->
+
+        </section>
+
+    </main>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Add / Edit plant modal -->
+
+    <!-- Delete confirmation modal -->
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <!-- Main JavaScript -->
     <script type="module" src="./src/js/main.js"></script>
+
 </body>
+
 </html>
