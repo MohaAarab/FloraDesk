@@ -26,4 +26,9 @@ const close_btn = document.querySelector("#btn-close-plant-dialog");
 close_btn.addEventListener('click', ()=> closePlantModal())
 
 const cancel_btn = document.querySelector("#btn-cancel-plant");
-cancel_btn.addEventListener('click', ()=> closePlantModal())
+cancel_btn.addEventListener('click', () => closePlantModal())
+
+
+
+
+
