@@ -1,5 +1,5 @@
 export async function getPlants() {
-    const response = await fetch("./data/plants.json");
+    const response = await fetch("http://localhost:3000/plants");
 
     if (!response.ok) {
         throw new Error("Impossible de charger les plantes.");
@@ -7,5 +7,9 @@ export async function getPlants() {
 
     const data = await response.json();
 
-    return data.plants;
+    return data;
+}
+
+export async function addPlant(plant) {
+  
 }
