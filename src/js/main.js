@@ -1,6 +1,6 @@
 import { state } from "./state.js";
-import { addPlant, getPlants } from "./inventory.js";
-import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData } from "./ui.js";
+import { addPlant, getPlant ,getPlants,updatePlant,deletePlant } from "./inventory.js";
+import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData,fillPlantForm } from "./ui.js";
 import { validateForm } from "./validation.js";
 
 async function init() {
@@ -38,14 +38,19 @@ async function handleFormSubmit(event) {
   }
 
   try {
-    await addPlant(data);
+    if (state.editingId !== null) {
+      await updatePlant(state.editingId, data);
+    } else {
+      await addPlant(data);
+    }
 
     state.plants = await getPlants();
 
     renderPlants(state.plants);
 
-    event.target.reset();
+    state.editingId = null;
 
+    event.target.reset();
     closePlantModal();
 
   } catch (error) {
@@ -54,4 +59,59 @@ async function handleFormSubmit(event) {
 }
 
 const dialog = document.querySelector("#plant-dialog");
-dialog.addEventListener("submit", event =>  handleFormSubmit(event))
+dialog.addEventListener("submit", event => handleFormSubmit(event))
+
+async function handleEditPlant(id) {
+  try {
+    const plant = await getPlant(id);
+
+    state.editingId = id;
+
+    displayFormErrors({});
+    fillPlantForm(plant);
+    openPlantModal();
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function handleDeletePlant(id) {
+  const confirmed = confirm(
+    "Voulez-vous vraiment supprimer cette plante ?"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+    await deletePlant(id);
+
+    state.plants = await getPlants();
+
+    renderPlants(state.plants);
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+document.querySelector("#plant-grid").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-action]");
+
+  if (!button) {
+    return;
+  }
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === "edit") {
+    handleEditPlant(id);
+  }
+
+  if (action === "delete") {
+    handleDeletePlant(id);
+  }
+});

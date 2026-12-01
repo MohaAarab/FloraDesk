@@ -77,3 +77,14 @@ export function displayFormErrors(errors) {
     element.textContent = errors[element.dataset.error] || "";
   });
 }
+
+export function fillPlantForm(plant) {
+  document.querySelector("#plant-name").value = plant.name;
+  document.querySelector("#plant-scientific-name").value = plant.scientificName;
+  document.querySelector("#plant-category").value = plant.category;
+  document.querySelector("#plant-exposition").value = plant.exposition;
+  document.querySelector("#plant-watering").value = plant.watering;
+  document.querySelector("#plant-quantity").value = plant.quantity;
+  document.querySelector("#plant-price").value = plant.price;
+  document.querySelector("#plant-image").value = plant.image;
+}
