@@ -11,5 +11,22 @@ export async function getPlants() {
 }
 
 export async function addPlant(plant) {
-  
+  const response = await fetch("http://localhost:3000/plants", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      ...plant,
+      quantity: Number(plant.quantity),
+      price: Number(plant.price)
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Impossible d'ajouter la plante.");
+  }
+
+  const data = await response.json();
+  return data;
 }

@@ -49,3 +49,31 @@ export function closePlantModal() {
   const form = document.querySelector("#plant-dialog");
   form.close()
 }
+ 
+export function getFormData() {
+  const plantName = document.querySelector("#plant-name")
+  const scientificName = document.querySelector("#plant-scientific-name")
+  const plantCategory = document.querySelector("#plant-category")
+  const plantExposition = document.querySelector("#plant-exposition")
+  const plantWatering = document.querySelector("#plant-watering")
+  const plantQuantity = document.querySelector("#plant-quantity")
+  const price = document.querySelector("#plant-price")
+  const img = document.querySelector("#plant-image")
+
+  return {
+    name: plantName.value,
+    scientificName: scientificName.value,
+    category: plantCategory.value ,
+    exposition: plantExposition.value ,
+    watering: plantWatering.value,
+    quantity: plantQuantity.value,
+    price: price.value,
+    image: img.value
+  }
+}
+
+export function displayFormErrors(errors) {
+  document.querySelectorAll("[data-error]").forEach(element => {
+    element.textContent = errors[element.dataset.error] || "";
+  });
+}

@@ -57,3 +57,41 @@ export function validateWatering(watering) {
 
   return options.includes(watering);
 }
+
+export function validateForm(plant) {
+  const errors = {};
+
+  if (!validateName(plant.name)) {
+    errors.name = "Le nom de la plante est invalide.";
+  }
+
+  if (!validateScientificName(plant.scientificName)) {
+    errors.scientificName = "Le nom scientifique est invalide.";
+  }
+
+  if (!validateCategory(plant.category)) {
+    errors.category = "Veuillez sélectionner une catégorie valide.";
+  }
+
+  if (!validateExposition(plant.exposition)) {
+    errors.exposition = "Veuillez sélectionner une exposition valide.";
+  }
+
+  if (!validateWatering(plant.watering)) {
+    errors.watering = "Veuillez sélectionner un arrosage valide.";
+  }
+
+  if (!validateQuantity(plant.quantity)) {
+    errors.quantity = "La quantité doit être un entier positif ou nul.";
+  }
+
+  if (!validatePrice(plant.price)) {
+    errors.price = "Le prix doit être supérieur à 0 avec deux décimales maximum.";
+  }
+
+  if (!validateImg(plant.image)) {
+    errors.image = "Veuillez saisir une URL valide.";
+  }
+
+  return errors;
+}

@@ -357,12 +357,12 @@
           <div>
             <label for="plant-name" class="block font-medium mb-1">Nom commun *</label>
             <input id="plant-name" name="name" required aria-describedby="name-error" placeholder="Menthe Verte" class="w-full border border-line rounded-lg px-3 py-2.5 aria-invalid:border-danger" />
-            <p id="name-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="name-error" data-error="name" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-scientific-name" class="block font-medium mb-1">Nom scientifique</label>
             <input id="plant-scientific-name" name="scientificName" aria-describedby="scientific-name-error" placeholder="Mentha spicata" class="w-full border border-line rounded-lg px-3 py-2.5 aria-invalid:border-danger" />
-            <p id="scientific-name-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="scientific-name-error" data-error="scientificName" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-category" class="block font-medium mb-1">Catégorie *</label>
@@ -374,7 +374,7 @@
               <option>Succulente</option>
               <option>Plante ornementale</option>
             </select>
-            <p id="category-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="category-error" data-error="category" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-exposition" class="block font-medium mb-1">Exposition *</label>
@@ -385,7 +385,7 @@
               <option>Ombre</option>
               <option>Lumière indirecte</option>
             </select>
-            <p id="exposition-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="exposition-error" data-error="exposition" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-watering" class="block font-medium mb-1">Arrosage</label>
@@ -395,22 +395,22 @@
               <option>Modéré</option>
               <option>Fréquent</option>
             </select>
-            <p id="watering-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="watering-error" data-error="watering" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-quantity" class="block font-medium mb-1">Quantité *</label>
             <input id="plant-quantity" name="quantity" type="text" inputmode="numeric" required aria-describedby="quantity-error" placeholder="0" class="w-full border border-line rounded-lg px-3 py-2.5 aria-invalid:border-danger" />
-            <p id="quantity-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="quantity-error" data-error="quantity" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-price" class="block font-medium mb-1">Prix unitaire (DH) *</label>
             <input id="plant-price" name="price" type="text" inputmode="decimal" required aria-describedby="price-error" placeholder="15,00" class="w-full border border-line rounded-lg px-3 py-2.5 aria-invalid:border-danger" />
-            <p id="price-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="price-error" data-error="price" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
           <div>
             <label for="plant-image" class="block font-medium mb-1">URL de l’image</label>
             <input id="plant-image" name="image" type="url" aria-describedby="image-error" placeholder="https://…" class="w-full border border-line rounded-lg px-3 py-2.5 aria-invalid:border-danger" />
-            <p id="image-error" class="text-danger text-xs mt-1" aria-live="polite"></p>
+            <p id="image-error" data-error="image" class="text-danger text-xs mt-1" aria-live="polite"></p>
           </div>
         </div>
         <p class="text-xs text-brand/75">* Champs obligatoires</p>
