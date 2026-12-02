@@ -1,79 +1,78 @@
-
 export function renderPlants(plants) {
-    const grid = document.querySelector("#plant-grid");
-    const template = document.querySelector("#plant-card-template");
+  const grid = document.querySelector("#plant-grid");
+  const template = document.querySelector("#plant-card-template");
 
-    grid.innerHTML = "";
+  grid.innerHTML = "";
 
-    plants.forEach((plant) => {
-        const card = template.content.cloneNode(true);
+  plants.forEach((plant) => {
+    const card = template.content.cloneNode(true);
 
-        const image = card.querySelector('[data-field="image"]');
+    const image = card.querySelector('[data-field="image"]');
 
-        image.src = plant.image;
-        image.alt = plant.name;
+    image.src = plant.image;
+    image.alt = plant.name;
 
-        card.querySelector('[data-field="name"]').textContent = plant.name;
+    card.querySelector('[data-field="name"]').textContent = plant.name;
 
-        card.querySelector('[data-field="scientificName"]').textContent = plant.scientificName;
+    card.querySelector('[data-field="scientificName"]').textContent = plant.scientificName;
 
-        card.querySelector('[data-field="category"]').textContent = plant.category;
+    card.querySelector('[data-field="category"]').textContent = plant.category;
 
-        card.querySelector('[data-field="exposition"]').textContent = plant.exposition;
+    card.querySelector('[data-field="exposition"]').textContent = plant.exposition;
 
-        card.querySelector('[data-field="watering"]').textContent = plant.watering;
+    card.querySelector('[data-field="watering"]').textContent = plant.watering;
 
-        card.querySelector('[data-field="quantity"]').textContent = `${plant.quantity} unités`;
+    card.querySelector('[data-field="quantity"]').textContent = `${plant.quantity} unités`;
 
-        card.querySelector('[data-field="price"]').textContent = `${plant.price} DH`;
+    card.querySelector('[data-field="price"]').textContent = `${plant.price} DH`;
 
-        const critical = card.querySelector('[data-field="critical"]');
+    const critical = card.querySelector('[data-field="critical"]');
 
-        if (plant.quantity <= 5) {
-            critical.classList.remove("hidden");
-        }
+    if (plant.quantity <= 5) {
+      critical.classList.remove("hidden");
+    }
 
-        card.querySelector('[data-action="edit"]').dataset.id = plant.id;
+    card.querySelector('[data-action="edit"]').dataset.id = plant.id;
 
-        card.querySelector('[data-action="delete"]').dataset.id = plant.id;
+    card.querySelector('[data-action="delete"]').dataset.id = plant.id;
 
-        grid.appendChild(card);
-    });
+    grid.appendChild(card);
+  });
 }
 
 export function openPlantModal() {
   const form = document.querySelector("#plant-dialog");
-  form.showModal()
+  form.showModal();
 }
 export function closePlantModal() {
   const form = document.querySelector("#plant-dialog");
-  form.close()
+  form.close();
 }
- 
+
 export function getFormData() {
-  const plantName = document.querySelector("#plant-name")
-  const scientificName = document.querySelector("#plant-scientific-name")
-  const plantCategory = document.querySelector("#plant-category")
-  const plantExposition = document.querySelector("#plant-exposition")
-  const plantWatering = document.querySelector("#plant-watering")
-  const plantQuantity = document.querySelector("#plant-quantity")
-  const price = document.querySelector("#plant-price")
-  const img = document.querySelector("#plant-image")
+  const plantName = document.querySelector("#plant-name");
+  const scientificName = document.querySelector("#plant-scientific-name");
+  const plantCategory = document.querySelector("#plant-category");
+  const plantExposition = document.querySelector("#plant-exposition");
+  const plantWatering = document.querySelector("#plant-watering");
+  const plantQuantity = document.querySelector("#plant-quantity");
+  const price = document.querySelector("#plant-price");
+  const img = document.querySelector("#plant-image");
 
   return {
     name: plantName.value,
     scientificName: scientificName.value,
-    category: plantCategory.value ,
-    exposition: plantExposition.value ,
+    category: plantCategory.value,
+    exposition: plantExposition.value,
     watering: plantWatering.value,
     quantity: plantQuantity.value,
     price: price.value,
-    image: img.value
-  }
+    image: img.value,
+  };
 }
 
 export function displayFormErrors(errors) {
-  document.querySelectorAll("[data-error]").forEach(element => {
+  document.querySelectorAll("[data-error]").forEach((element) => {
     element.textContent = errors[element.dataset.error] || "";
   });
 }
@@ -90,12 +89,26 @@ export function fillPlantForm(plant) {
 }
 
 export function renderKpis(kpis) {
-  const kpi_references = document.querySelector("#kpi-references")
-  const kpi_quantity = document.querySelector("#kpi-quantity")
-  const kpi_value = document.querySelector("#kpi-value")
+  const kpi_references = document.querySelector("#kpi-references");
+  const kpi_quantity = document.querySelector("#kpi-quantity");
+  const kpi_value = document.querySelector("#kpi-value");
+  const kpi_critical = document.querySelector("#kpi-critical");
 
-  kpi_references.textContent = kpis.references
-  kpi_quantity.textContent = kpis.totalStock
-  kpi_value.textContent = kpis.inventoryValue + " DH"
-  
+  kpi_references.textContent = kpis.references;
+  kpi_critical.textContent = kpis.criticalStock;
+  kpi_quantity.textContent = kpis.totalStock;
+  // kpi_value.textContent = kpis.inventoryValue.toLocalString() + " DH"
+  kpi_value.textContent = kpis.inventoryValue.toLocaleString() + " DH";
+}
+
+export function renderWeather(weather, advice) {
+  const temp = document.querySelector("#weather-temperature");
+  const wind = document.querySelector("#weather-wind");
+  const prec = document.querySelector("#weather-precipitation");
+  const adv = document.querySelector("#weather-advice");
+
+  temp.textContent = weather.temperature_2m + " °C";
+  wind.textContent = weather.wind_speed_10m + " km/h";
+  prec.textContent = weather.precipitation + " mm";
+  adv.textContent = advice;
 }

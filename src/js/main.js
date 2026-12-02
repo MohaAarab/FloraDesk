@@ -1,12 +1,19 @@
 import { state } from "./state.js";
 import { addPlant, getPlant, getPlants, updatePlant, deletePlant } from "./inventory.js";
-import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData, fillPlantForm, renderKpis } from "./ui.js";
+import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData, fillPlantForm, renderKpis, renderWeather } from "./ui.js";
 import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
+import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
 
 async function init() {
   try {
     await refreshInventory();
+  } catch (error) {
+    console.error(error.message);
+  }
+
+  try {
+    await handleWeatherSearch(state.city);
   } catch (error) {
     console.error(error.message);
   }
@@ -51,19 +58,17 @@ async function handleFormSubmit(event) {
   }
 }
 
-
 const dialog = document.querySelector("#plant-dialog");
 dialog.addEventListener("submit", (event) => handleFormSubmit(event));
-
 
 const form = document.querySelector("#plant-form");
 
 function handleAddPlant() {
-  state.editingId = null
-  form.reset()
-  displayFormErrors({})
-  openPlantModal() 
-} 
+  state.editingId = null;
+  form.reset();
+  displayFormErrors({});
+  openPlantModal();
+}
 
 async function handleEditPlant(id) {
   try {
@@ -119,3 +124,45 @@ async function refreshInventory() {
   const kpis = calculateKpis(state.plants);
   renderKpis(kpis);
 }
+
+async function handleWeatherSearch(city) {
+  const c = city.trim();
+  if (!c) return;
+
+  const cord = await getCoordinates(c);
+  const lat = cord.latitude;
+  const long = cord.longitude;
+
+  const weather = await getWeather(lat, long);
+  const advice = getWeatherAdvice(weather);
+  renderWeather(weather, advice);
+  state.city = c;
+}
+
+const city = document.querySelector("#weather-city");
+city.addEventListener("keydown", async (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  const value = event.target.value.trim();
+  if (!value) return;
+
+  try {
+    await handleWeatherSearch(value);
+  } catch (error) {
+    console.error(error.message);
+  }
+});
+
+const search_btn = document.querySelector("#search-btn");
+
+search_btn.addEventListener("click", async (event) => {
+  event.preventDefault();
+  const value = city.value.trim();
+  if (!value) return;
+
+  try {
+    await handleWeatherSearch(value);
+  } catch (error) {
+    console.error(error.message);
+  }
+});

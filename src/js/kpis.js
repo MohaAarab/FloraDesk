@@ -1,15 +1,8 @@
 export function calculateKpis(plants) {
   const references = plants.length;
 
-  // const types = [];
+  const criticalStock = plants.filter(plant => plant.quantity <= 5).length;
   
-  // plants.forEach(plant => {
-  //   if (!types.includes(plant.type)) {
-  //     types.push(plant.type);
-  //   }
-  // });
-  
-  // const references = types.length;
 
   const totalStock = plants.reduce((total, plant) => {
     return total + plant.quantity;
@@ -21,6 +14,7 @@ export function calculateKpis(plants) {
 
   return {
     references,
+    criticalStock,
     totalStock,
     inventoryValue
   };
