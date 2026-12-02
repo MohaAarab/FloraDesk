@@ -88,3 +88,14 @@ export function fillPlantForm(plant) {
   document.querySelector("#plant-price").value = plant.price;
   document.querySelector("#plant-image").value = plant.image;
 }
+
+export function renderKpis(kpis) {
+  const kpi_references = document.querySelector("#kpi-references")
+  const kpi_quantity = document.querySelector("#kpi-quantity")
+  const kpi_value = document.querySelector("#kpi-value")
+
+  kpi_references.textContent = kpis.references
+  kpi_quantity.textContent = kpis.totalStock
+  kpi_value.textContent = kpis.inventoryValue + " DH"
+  
+}
