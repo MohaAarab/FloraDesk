@@ -1,14 +1,12 @@
 import { state } from "./state.js";
-import { addPlant, getPlant ,getPlants,updatePlant,deletePlant } from "./inventory.js";
-import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData,fillPlantForm } from "./ui.js";
+import { addPlant, getPlant, getPlants, updatePlant, deletePlant } from "./inventory.js";
+import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData, fillPlantForm, renderKpis } from "./ui.js";
 import { validateForm } from "./validation.js";
+import { calculateKpis } from "./kpis.js";
 
 async function init() {
   try {
-    state.plants = await getPlants();
-
-    state.plants = await getPlants();
-    renderPlants(state.plants);
+    await refreshInventory();
   } catch (error) {
     console.error(error.message);
   }
@@ -17,7 +15,7 @@ async function init() {
 init();
 
 const add_btn = document.querySelector("#btn-add-plant");
-add_btn.addEventListener("click", () => openPlantModal());
+add_btn.addEventListener("click", () => handleAddPlant());
 
 const close_btn = document.querySelector("#btn-close-plant-dialog");
 close_btn.addEventListener("click", () => closePlantModal());
@@ -43,23 +41,29 @@ async function handleFormSubmit(event) {
     } else {
       await addPlant(data);
     }
-
-    state.plants = await getPlants();
-
-    renderPlants(state.plants);
-
+    await refreshInventory();
     state.editingId = null;
 
     event.target.reset();
     closePlantModal();
-
   } catch (error) {
     console.error(error);
   }
 }
 
+
 const dialog = document.querySelector("#plant-dialog");
-dialog.addEventListener("submit", event => handleFormSubmit(event))
+dialog.addEventListener("submit", (event) => handleFormSubmit(event));
+
+
+const form = document.querySelector("#plant-form");
+
+function handleAddPlant() {
+  state.editingId = null
+  form.reset()
+  displayFormErrors({})
+  openPlantModal() 
+} 
 
 async function handleEditPlant(id) {
   try {
@@ -70,16 +74,13 @@ async function handleEditPlant(id) {
     displayFormErrors({});
     fillPlantForm(plant);
     openPlantModal();
-
   } catch (error) {
     console.error(error);
   }
 }
 
 async function handleDeletePlant(id) {
-  const confirmed = confirm(
-    "Voulez-vous vraiment supprimer cette plante ?"
-  );
+  const confirmed = confirm("Voulez-vous vraiment supprimer cette plante ?");
 
   if (!confirmed) {
     return;
@@ -87,11 +88,7 @@ async function handleDeletePlant(id) {
 
   try {
     await deletePlant(id);
-
-    state.plants = await getPlants();
-
-    renderPlants(state.plants);
-
+    await refreshInventory();
   } catch (error) {
     console.error(error);
   }
@@ -115,3 +112,10 @@ document.querySelector("#plant-grid").addEventListener("click", (event) => {
     handleDeletePlant(id);
   }
 });
+
+async function refreshInventory() {
+  state.plants = await getPlants();
+  renderPlants(state.plants);
+  const kpis = calculateKpis(state.plants);
+  renderKpis(kpis);
+}
