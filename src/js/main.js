@@ -4,6 +4,7 @@ import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFo
 import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
 import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
+import { filterPlants, searchPlants, sortPlants } from "./filters.js";
 
 async function init() {
   try {
@@ -120,7 +121,7 @@ document.querySelector("#plant-grid").addEventListener("click", (event) => {
 
 async function refreshInventory() {
   state.plants = await getPlants();
-  renderPlants(state.plants);
+  applyFilters();
   const kpis = calculateKpis(state.plants);
   renderKpis(kpis);
 }
@@ -166,3 +167,27 @@ search_btn.addEventListener("click", async (event) => {
     console.error(error.message);
   }
 });
+
+function applyFilters() {
+  let plants = state.plants;
+  plants = searchPlants(plants, state.search);
+  plants = filterPlants(plants, state.category);
+  plants = sortPlants(plants, state.sort);
+  renderPlants(plants);
+}
+
+const search = document.querySelector("#search-input")
+search.addEventListener("input", event => {
+  state.search = event.target.value;
+  applyFilters()
+})
+const category = document.querySelector("#category-filter")
+category.addEventListener("change", event => {
+  state.category = event.target.value;
+  applyFilters()
+})
+const sort = document.querySelector("#sort-select")
+sort.addEventListener("change", event => {
+  state.sort = event.target.value;
+  applyFilters()
+})
