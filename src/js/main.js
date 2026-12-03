@@ -20,7 +20,9 @@ import {
   showSuccess,
   hideSuccess,
   showFormError,
-  hideFormError
+  hideFormError,
+  renderDate,
+  setModalTitle
 } from "./ui.js";
 import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
@@ -28,6 +30,7 @@ import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
 import { filterPlants, searchPlants, sortPlants } from "./filters.js";
 
 async function init() {
+  renderDate()
   try {
     await refreshInventory();
   } catch (error) {
@@ -102,6 +105,7 @@ function handleAddPlant() {
   form.reset();
   displayFormErrors({});
   hideFormError()
+  setModalTitle("Ajouter une plante")
   openPlantModal();
 }
 
@@ -115,6 +119,7 @@ async function handleEditPlant(id) {
     displayFormErrors({});
     fillPlantForm(plant);
     hideFormError()
+    setModalTitle("Modifier une plante")
     openPlantModal();
   } catch (error) {
     showError(error.message);
@@ -271,7 +276,15 @@ form.addEventListener("input", event => {
   const errorElement = document.querySelector(`[data-error="${field}"]`);
   const data = getFormData()
   const validation = validateForm(data)
-  if(errorElement) validation[field] ? errorElement.textContent = validation[field] : errorElement.textContent = ""
+  if (errorElement) {
+    if (validation[field]) {
+      errorElement.textContent = validation[field]
+      event.target.setAttribute("aria-invalid", "true")
+    } else {
+      errorElement.textContent = ""
+      event.target.setAttribute("aria-invalid", "false")
+    }
+  }
   
 })
 
