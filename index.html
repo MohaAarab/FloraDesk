@@ -311,6 +311,27 @@
           </article>
           -->
         </div>
+        <!-- Pagination -->
+        <nav id="pagination" aria-label="Pagination de l'inventaire" class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 border-t border-line pt-4">
+          <p id="pagination-info" class="text-sm text-brand/75" aria-live="polite"></p>
+
+          <div class="flex items-center gap-3">
+            <!-- Previous page -->
+            <button id="btn-prev-page" type="button" class="flex items-center gap-2 bg-sage rounded-lg px-4 py-2 hover:bg-brand hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              <i data-lucide="chevron-left" class="size-4" aria-hidden="true"></i>
+              Précédent
+            </button>
+
+            <!-- Current page -->
+            <span id="page-info" class="text-sm font-medium tabular-nums whitespace-nowrap" aria-live="polite"></span>
+
+            <!-- Next page -->
+            <button id="btn-next-page" type="button" class="flex items-center gap-2 bg-sage rounded-lg px-4 py-2 hover:bg-brand hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              Suivant
+              <i data-lucide="chevron-right" class="size-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </nav>
       </section>
       <footer class="lg:hidden mt-8 border-t border-line pt-4 text-xs text-brand/75">FloraDesk © 2026</footer>
     </main>
