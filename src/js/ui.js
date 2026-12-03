@@ -2,21 +2,24 @@ export function renderPlants(plants) {
   const grid = document.querySelector("#plant-grid");
   const template = document.querySelector("#plant-card-template");
   const empty = document.querySelector("#inventory-empty");
+  const inv_count = document.querySelector("#inventory-count")
 
   grid.innerHTML = "";
-
+  inv_count.textContent=plants.length + " références"
   if (plants.length === 0) {
     empty.classList.remove("hidden")
     return
   
   }
 
+  empty.classList.add("hidden")
+  
   plants.forEach((plant) => {
     const card = template.content.cloneNode(true);
 
     const image = card.querySelector('[data-field="image"]');
 
-    image.src = plant.image;
+    image.src = plant.image || "src/assets/imgs/notfound.png";
     image.alt = plant.name;
 
     card.querySelector('[data-field="name"]').textContent = plant.name;
@@ -80,7 +83,14 @@ export function getFormData() {
 
 export function displayFormErrors(errors) {
   document.querySelectorAll("[data-error]").forEach((element) => {
-    element.textContent = errors[element.dataset.error] || "";
+    
+    const fieldName = element.dataset.error
+
+    element.textContent = errors[fieldName] || "";
+
+    const input = document.querySelector(`[name = "${fieldName}"]`)
+
+    if (input) errors[fieldName] ? input.setAttribute("aria-invalid", "true") : input.setAttribute("aria-invalid", "false")
   });
 }
 
@@ -169,13 +179,15 @@ export function hideWeatherError() {
   error.classList.add("hidden")
 }
 
+
+let timer = null
 export function showSuccess(message) {
-  clearTimeout()
+  clearTimeout(timer)
   const success_msg = document.querySelector("#inventory-feedback")
 
   success_msg.textContent = message
   success_msg.classList.remove("hidden")
-  setTimeout(hideSuccess,3000)
+  timer = setTimeout(hideSuccess,3000)
 
 }
 export function hideSuccess() {
@@ -185,3 +197,26 @@ export function hideSuccess() {
   success_msg.classList.add("hidden")
 }
 
+export function showFormError(message) {
+  const error = document.querySelector("#form-error")
+
+  error.textContent = message
+  
+}
+export function hideFormError() {
+  const error = document.querySelector("#form-error")
+
+  error.textContent = ""
+  
+}
+
+export function renderDate() {
+  const date = document.querySelector("#current-date")
+  const current_date = new Date().toLocaleDateString("fr-FR")
+  date.textContent = current_date
+}
+
+export function setModalTitle(title) {
+  const dialog_title = document.querySelector("#plant-dialog-title")
+  dialog_title.textContent = title
+}

@@ -1,5 +1,6 @@
 export function calculateKpis(plants) {
-  const references = plants.length;
+  const filtred = plants.filter(plant => plant.quantity > 0);
+  const references = filtred.length;
 
   // const types = [];
   

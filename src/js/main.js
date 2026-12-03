@@ -19,6 +19,10 @@ import {
   showWeatherError,
   showSuccess,
   hideSuccess,
+  showFormError,
+  hideFormError,
+  renderDate,
+  setModalTitle
 } from "./ui.js";
 import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
@@ -26,6 +30,7 @@ import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
 import { filterPlants, searchPlants, sortPlants } from "./filters.js";
 
 async function init() {
+  renderDate()
   try {
     await refreshInventory();
   } catch (error) {
@@ -50,16 +55,19 @@ cancel_btn.addEventListener("click", () => closePlantModal());
 
 async function handleFormSubmit(event) {
   event.preventDefault();
-
+  const save_btn = document.querySelector("#btn-save-plant")
+  if (save_btn.disabled) return
+  
   const data = getFormData();
   const errors = validateForm(data);
+  
 
   displayFormErrors(errors);
-
+  hideFormError()
   if (Object.keys(errors).length > 0) {
     return;
   }
-
+  save_btn.disabled = true
   hideError();
   hideSuccess();
 
@@ -80,8 +88,10 @@ async function handleFormSubmit(event) {
 
     showSuccess(isEditing ? "Plante modifiée avec succès." : "Plante ajoutée avec succès.");
   } catch (error) {
-    showError(error.message);
+    showFormError(error.message);
     console.error(error);
+  } finally {
+    save_btn.disabled = false
   }
 }
 
@@ -94,6 +104,8 @@ function handleAddPlant() {
   state.editingId = null;
   form.reset();
   displayFormErrors({});
+  hideFormError()
+  setModalTitle("Ajouter une plante")
   openPlantModal();
 }
 
@@ -106,6 +118,8 @@ async function handleEditPlant(id) {
 
     displayFormErrors({});
     fillPlantForm(plant);
+    hideFormError()
+    setModalTitle("Modifier une plante")
     openPlantModal();
   } catch (error) {
     showError(error.message);
@@ -256,5 +270,31 @@ const retry_weather = document.querySelector("#weather-retry");
 retry_weather.addEventListener("click", async () => {
   await handleWeatherSearch(city.value);
 });
+
+form.addEventListener("input", event => {
+  const field = event.target.name
+  const errorElement = document.querySelector(`[data-error="${field}"]`);
+  const data = getFormData()
+  const validation = validateForm(data)
+  if (errorElement) {
+    if (validation[field]) {
+      errorElement.textContent = validation[field]
+      event.target.setAttribute("aria-invalid", "true")
+    } else {
+      errorElement.textContent = ""
+      event.target.setAttribute("aria-invalid", "false")
+    }
+  }
+  
+})
+
+
+
+
+
+
+
+
+
 
 init();
