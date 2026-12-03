@@ -1,11 +1,12 @@
-export function renderPlants(plants) {
+export function renderPlants(plants, totalItems = plants.length) {
   const grid = document.querySelector("#plant-grid");
   const template = document.querySelector("#plant-card-template");
   const empty = document.querySelector("#inventory-empty");
-  const inv_count = document.querySelector("#inventory-count")
+  const inv_count = document.querySelector("#inventory-count");
 
   grid.innerHTML = "";
-  inv_count.textContent=plants.length + " références"
+
+  inv_count.textContent = `${totalItems} ${totalItems > 1 ? "références" : "référence"}`;
   if (plants.length === 0) {
     empty.classList.remove("hidden")
     return
@@ -219,4 +220,30 @@ export function renderDate() {
 export function setModalTitle(title) {
   const dialog_title = document.querySelector("#plant-dialog-title")
   dialog_title.textContent = title
+}
+
+
+export function renderPagination(currentPage, totalPages, totalItems, perPage) {
+  const pagination = document.querySelector("#pagination");
+  const prev = document.querySelector("#btn-prev-page");
+  const next = document.querySelector("#btn-next-page");
+  const pageInfo = document.querySelector("#page-info");
+  const paginationInfo = document.querySelector("#pagination-info");
+
+  if (totalItems === 0) {
+    pagination.classList.add("hidden");
+    return;
+  }
+
+  pagination.classList.remove("hidden");
+
+  const start = (currentPage - 1) * perPage + 1;
+  const end = Math.min(currentPage * perPage, totalItems);
+
+  pageInfo.textContent = `Page ${currentPage} / ${totalPages}`;
+
+  paginationInfo.textContent = `Affichage de ${start} à ${end} sur ${totalItems} plantes`;
+
+  prev.disabled = currentPage === 1;
+  next.disabled = currentPage === totalPages;
 }

@@ -4,5 +4,7 @@ export const state = {
     category: "all",
     sort: "name-asc",
     editingId: null,
-    city: "Safi"
+    city: "Safi",
+    currentPage: 1,
+    perPage:12
 };

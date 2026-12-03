@@ -22,12 +22,14 @@ import {
   showFormError,
   hideFormError,
   renderDate,
-  setModalTitle
+  setModalTitle,
+  renderPagination
 } from "./ui.js";
 import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
 import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
 import { filterPlants, searchPlants, sortPlants } from "./filters.js";
+import { calculateTotalPages,paginatePlants } from "./pagination.js";
 
 async function init() {
   renderDate()
@@ -235,25 +237,48 @@ search_btn.addEventListener("click", async (event) => {
 
 function applyFilters() {
   let plants = state.plants;
+
   plants = searchPlants(plants, state.search);
   plants = filterPlants(plants, state.category);
   plants = sortPlants(plants, state.sort);
-  renderPlants(plants);
+
+  const totalItems = plants.length;
+  const totalPages = calculateTotalPages(totalItems, state.perPage);
+
+  state.currentPage = Math.max(1, Math.min(state.currentPage, totalPages));
+
+  const paginatedPlants = paginatePlants(
+    plants,
+    state.currentPage,
+    state.perPage
+  );
+
+  renderPlants(paginatedPlants, totalItems);
+
+  renderPagination(
+    state.currentPage,
+    totalPages,
+    totalItems,
+    state.perPage
+  );
 }
 
 const search = document.querySelector("#search-input");
 search.addEventListener("input", (event) => {
   state.search = event.target.value;
+  state.currentPage = 1
   applyFilters();
 });
 const category = document.querySelector("#category-filter");
 category.addEventListener("change", (event) => {
   state.category = event.target.value;
+  state.currentPage = 1
   applyFilters();
 });
 const sort = document.querySelector("#sort-select");
 sort.addEventListener("change", (event) => {
   state.sort = event.target.value;
+  state.currentPage = 1
   applyFilters();
 });
 
@@ -288,10 +313,19 @@ form.addEventListener("input", event => {
   
 })
 
+const next_btn = document.querySelector("#btn-next-page")
+next_btn.addEventListener("click", () => {
+  if (next_btn.disabled) return
+  state.currentPage++
+  applyFilters()
+})
 
-
-
-
+const prev_btn = document.querySelector("#btn-prev-page")
+prev_btn.addEventListener("click", () => {
+  if (state.currentPage <= 1) return
+  state.currentPage--
+  applyFilters()
+})
 
 
 
