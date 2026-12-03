@@ -11,12 +11,14 @@ export function renderPlants(plants) {
   
   }
 
+  empty.classList.add("hidden")
+  
   plants.forEach((plant) => {
     const card = template.content.cloneNode(true);
 
     const image = card.querySelector('[data-field="image"]');
 
-    image.src = plant.image;
+    image.src = plant.image || "src/assets/imgs/notfound.png";
     image.alt = plant.name;
 
     card.querySelector('[data-field="name"]').textContent = plant.name;
@@ -169,13 +171,15 @@ export function hideWeatherError() {
   error.classList.add("hidden")
 }
 
+
+let timer = null
 export function showSuccess(message) {
-  clearTimeout()
+  clearTimeout(timer)
   const success_msg = document.querySelector("#inventory-feedback")
 
   success_msg.textContent = message
   success_msg.classList.remove("hidden")
-  setTimeout(hideSuccess,3000)
+  timer = setTimeout(hideSuccess,3000)
 
 }
 export function hideSuccess() {
@@ -185,3 +189,15 @@ export function hideSuccess() {
   success_msg.classList.add("hidden")
 }
 
+export function showFormError(message) {
+  const error = document.querySelector("#form-error")
+
+  error.textContent = message
+  
+}
+export function hideFormError() {
+  const error = document.querySelector("#form-error")
+
+  error.textContent = ""
+  
+}

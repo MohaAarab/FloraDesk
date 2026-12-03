@@ -1,28 +1,32 @@
 export function validateName(name) {
-  const n = name.trim();
-  const regex = /^\p{L}[\p{L} '-]{1,79}$/u;
-  return regex.test(n);
+  const regex = /^\p{L}[a-zA-ZÀ-ÿ ]{2,}$/u;
+  return regex.test(name.trim());
 }
 
 export function validateQuantity(quantity) {
-  const regex = /^(0|[1-9]\d*)$/;
-  return regex.test(quantity);
+  const regex = /^[0-9]+$/;
+  return regex.test(quantity.trim());
 }
 
 export function validatePrice(price) {
-  const regex = /^(?:0?\.(?:0[1-9]|[1-9]\d?)|[1-9]\d*(?:\.\d{1,2})?)$/;
-  return regex.test(price);
+  const p = price.trim()
+  const regex = /^\d+([.,]\d{,2})?$/;
+  const test = regex.test(p);
+  const n = p.replace(",", ".")
+  return test && Number(n) > 0
 }
 
 export function validateImg(img) {
-  const regex = /^(?:https?:\/\/(?:localhost|(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,})(?::\d{1,5})?(?:\/[^\s?#]*)?(?:\?[^\s#]*)?(?:#[^\s]*)?)?$/;
-  return regex.test(img.trim());
+  let url = img.trim();
+  const regex = /^https?:\/\/\S+$/;
+
+  return url === "" || regex.test(url);
 }
 
 export function validateScientificName(scientificName) {
-  const n = scientificName.trim();
-  const regex = /^\p{L}+(?:-\p{L}+)*(?: \p{L}+(?:-\p{L}+)*)+$/u;
-  return regex.test(n);
+  let n = scientificName.trim();
+  const regex = /^[\p{L} -]+$/u;
+  return n = "" || regex.test(n);
 }
 
 export function validateCategory(category) {

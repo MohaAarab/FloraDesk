@@ -19,7 +19,7 @@ export async function addPlant(plant) {
     body: JSON.stringify({
       ...plant,
       quantity: Number(plant.quantity),
-      price: Number(plant.price)
+      price: Number(plant.price.replace(",",".").trim())
     })
   });
 
@@ -40,7 +40,7 @@ export async function updatePlant(id, plant) {
     body: JSON.stringify({
       ...plant,
       quantity: Number(plant.quantity),
-      price: Number(plant.price)
+      price: Number(plant.price.replace(",",".").trim())
     })
   });
 

@@ -1295,7 +1295,7 @@
       "watering": "Modéré",
       "quantity": 175,
       "price": 203,
-      "image": "https://www.sytyci.us",
+      "image": "",
       "id": "slx3wTc"
     },
     {
@@ -1319,6 +1319,28 @@
       "price": 685,
       "image": "https://www.tocecyqavow.cm",
       "id": "UPJ_SQI"
+    },
+    {
+      "name": "Imani Hopkins",
+      "scientificName": "Farrah Landry",
+      "category": "Plante ornementale",
+      "exposition": "Lumière indirecte",
+      "watering": "Modéré",
+      "quantity": 969,
+      "price": 83,
+      "image": "",
+      "id": "fGIah_o"
+    },
+    {
+      "name": "hachich",
+      "scientificName": "mariwana",
+      "category": "Arbre fruitier",
+      "exposition": "Mi-ombre",
+      "watering": "Faible",
+      "quantity": 100,
+      "price": 20,
+      "image": "",
+      "id": "o_jvEh6"
     }
   ]
 }
