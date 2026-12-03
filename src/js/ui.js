@@ -1,8 +1,15 @@
 export function renderPlants(plants) {
   const grid = document.querySelector("#plant-grid");
   const template = document.querySelector("#plant-card-template");
+  const empty = document.querySelector("#inventory-empty");
 
   grid.innerHTML = "";
+
+  if (plants.length === 0) {
+    empty.classList.remove("hidden")
+    return
+  
+  }
 
   plants.forEach((plant) => {
     const card = template.content.cloneNode(true);
@@ -112,3 +119,69 @@ export function renderWeather(weather, advice) {
   prec.textContent = weather.precipitation + " mm";
   adv.textContent = advice;
 }
+
+export function showLoading() {
+  const loading = document.querySelector("#inventory-loading")
+  loading.classList.remove("hidden")
+}
+export function hideLoading() {
+  const loading = document.querySelector("#inventory-loading")
+  loading.classList.add("hidden")
+}
+
+export function showError(message) {
+  const error = document.querySelector("#inventory-error")
+  const error_msg = document.querySelector("#inventory-error-message")
+
+  error_msg.textContent = message
+  error.classList.remove("hidden")
+}
+export function hideError() {
+  const error = document.querySelector("#inventory-error")
+  const error_msg = document.querySelector("#inventory-error-message")
+
+  error_msg.textContent =""
+  error.classList.add("hidden")
+}
+
+export function showWeatherLoading() {
+  const loading = document.querySelector("#weather-loading")
+  loading.classList.remove("hidden")
+}
+
+export function hideWeatherLoading() {
+  const loading = document.querySelector("#weather-loading")
+  loading.classList.add("hidden")
+}
+
+export function showWeatherError(message) {
+  const error = document.querySelector("#weather-error")
+  const error_msg = document.querySelector("#weather-error-message")
+
+  error_msg.textContent = message
+  error.classList.remove("hidden")
+}
+export function hideWeatherError() {
+  const error = document.querySelector("#weather-error")
+  const error_msg = document.querySelector("#weather-error-message")
+
+  error_msg.textContent =""
+  error.classList.add("hidden")
+}
+
+export function showSuccess(message) {
+  clearTimeout()
+  const success_msg = document.querySelector("#inventory-feedback")
+
+  success_msg.textContent = message
+  success_msg.classList.remove("hidden")
+  setTimeout(hideSuccess,3000)
+
+}
+export function hideSuccess() {
+  const success_msg = document.querySelector("#inventory-feedback")
+
+  success_msg.textContent = ""
+  success_msg.classList.add("hidden")
+}
+

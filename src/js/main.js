@@ -1,6 +1,25 @@
 import { state } from "./state.js";
 import { addPlant, getPlant, getPlants, updatePlant, deletePlant } from "./inventory.js";
-import { renderPlants, openPlantModal, closePlantModal, displayFormErrors, getFormData, fillPlantForm, renderKpis, renderWeather } from "./ui.js";
+import {
+  renderPlants,
+  openPlantModal,
+  closePlantModal,
+  displayFormErrors,
+  getFormData,
+  fillPlantForm,
+  renderKpis,
+  renderWeather,
+  showLoading,
+  hideLoading,
+  showError,
+  hideError,
+  showWeatherLoading,
+  hideWeatherLoading,
+  hideWeatherError,
+  showWeatherError,
+  showSuccess,
+  hideSuccess,
+} from "./ui.js";
 import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
 import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
@@ -19,8 +38,6 @@ async function init() {
     console.error(error.message);
   }
 }
-
-init();
 
 const add_btn = document.querySelector("#btn-add-plant");
 add_btn.addEventListener("click", () => handleAddPlant());
@@ -43,18 +60,27 @@ async function handleFormSubmit(event) {
     return;
   }
 
+  hideError();
+  hideSuccess();
+
   try {
-    if (state.editingId !== null) {
+    const isEditing = state.editingId !== null;
+
+    if (isEditing) {
       await updatePlant(state.editingId, data);
     } else {
       await addPlant(data);
     }
-    await refreshInventory();
-    state.editingId = null;
 
+    await refreshInventory();
+
+    state.editingId = null;
     event.target.reset();
     closePlantModal();
+
+    showSuccess(isEditing ? "Plante modifiée avec succès." : "Plante ajoutée avec succès.");
   } catch (error) {
+    showError(error.message);
     console.error(error);
   }
 }
@@ -72,6 +98,7 @@ function handleAddPlant() {
 }
 
 async function handleEditPlant(id) {
+  hideError();
   try {
     const plant = await getPlant(id);
 
@@ -81,21 +108,29 @@ async function handleEditPlant(id) {
     fillPlantForm(plant);
     openPlantModal();
   } catch (error) {
+    showError(error.message);
     console.error(error);
   }
 }
 
 async function handleDeletePlant(id) {
-  const confirmed = confirm("Voulez-vous vraiment supprimer cette plante ?");
+  const confirmed = confirm(
+    "Voulez-vous vraiment supprimer cette plante ?"
+  );
 
-  if (!confirmed) {
-    return;
-  }
+  if (!confirmed) return;
+
+  hideError();
+  hideSuccess();
 
   try {
     await deletePlant(id);
     await refreshInventory();
+
+    showSuccess("Plante supprimée avec succès.");
+
   } catch (error) {
+    showError(error.message);
     console.error(error);
   }
 }
@@ -120,24 +155,40 @@ document.querySelector("#plant-grid").addEventListener("click", (event) => {
 });
 
 async function refreshInventory() {
-  state.plants = await getPlants();
-  applyFilters();
-  const kpis = calculateKpis(state.plants);
-  renderKpis(kpis);
+  hideError();
+  showLoading();
+  try {
+    state.plants = await getPlants();
+    applyFilters();
+    const kpis = calculateKpis(state.plants);
+    renderKpis(kpis);
+  } catch (error) {
+    showError(error.message);
+    throw error;
+  } finally {
+    hideLoading();
+  }
 }
 
 async function handleWeatherSearch(city) {
   const c = city.trim();
   if (!c) return;
+  hideWeatherError();
+  showWeatherLoading();
+  try {
+    const cord = await getCoordinates(c);
+    const lat = cord.latitude;
+    const long = cord.longitude;
 
-  const cord = await getCoordinates(c);
-  const lat = cord.latitude;
-  const long = cord.longitude;
-
-  const weather = await getWeather(lat, long);
-  const advice = getWeatherAdvice(weather);
-  renderWeather(weather, advice);
-  state.city = c;
+    const weather = await getWeather(lat, long);
+    const advice = getWeatherAdvice(weather);
+    renderWeather(weather, advice);
+    state.city = c;
+  } catch (error) {
+    showWeatherError(error.message);
+  } finally {
+    hideWeatherLoading();
+  }
 }
 
 const city = document.querySelector("#weather-city");
@@ -176,18 +227,34 @@ function applyFilters() {
   renderPlants(plants);
 }
 
-const search = document.querySelector("#search-input")
-search.addEventListener("input", event => {
+const search = document.querySelector("#search-input");
+search.addEventListener("input", (event) => {
   state.search = event.target.value;
-  applyFilters()
-})
-const category = document.querySelector("#category-filter")
-category.addEventListener("change", event => {
+  applyFilters();
+});
+const category = document.querySelector("#category-filter");
+category.addEventListener("change", (event) => {
   state.category = event.target.value;
-  applyFilters()
-})
-const sort = document.querySelector("#sort-select")
-sort.addEventListener("change", event => {
+  applyFilters();
+});
+const sort = document.querySelector("#sort-select");
+sort.addEventListener("change", (event) => {
   state.sort = event.target.value;
-  applyFilters()
-})
+  applyFilters();
+});
+
+const retry_inventory = document.querySelector("#inventory-retry");
+retry_inventory.addEventListener("click", async () => {
+  try {
+    await refreshInventory();
+  } catch (error) {
+    console.error(error.message);
+  }
+});
+
+const retry_weather = document.querySelector("#weather-retry");
+retry_weather.addEventListener("click", async () => {
+  await handleWeatherSearch(city.value);
+});
+
+init();

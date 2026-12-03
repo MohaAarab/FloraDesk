@@ -79,7 +79,7 @@
             </div>
             <p id="kpi-references" class="text-2xl font-semibold tabular-nums" aria-live="polite">—</p>
           </article>
-          
+
           <article class="bg-sand rounded-card p-4 flex flex-col justify-between gap-2">
             <div class="flex justify-between items-start gap-2">
               <h2 class="font-medium">stock critique</h2>
@@ -88,7 +88,6 @@
             <p id="kpi-critical" class="text-2xl font-semibold tabular-nums" aria-live="polite">—</p>
           </article>
 
-          
           <article class="bg-sand rounded-card p-4 flex flex-col justify-between gap-2">
             <div class="flex justify-between items-start gap-2">
               <h2 class="font-medium">Stock total</h2>
@@ -99,8 +98,8 @@
               <span class="text-xs font-normal">unités</span>
             </p>
           </article>
-          
-          <article class=" bg-sand rounded-card p-4 flex flex-col justify-between gap-2">
+
+          <article class="bg-sand rounded-card p-4 flex flex-col justify-between gap-2">
             <div class="flex justify-between items-start gap-2">
               <h2 class="font-medium">Valeur de l’inventaire (DH)</h2>
               <i data-lucide="banknote" class="size-5" aria-hidden="true"></i>
@@ -217,10 +216,10 @@
           <p id="empty-message" class="font-semibold">Aucune plante trouvée</p>
           <p class="text-brand/75 mt-1">Modifiez votre recherche ou ajoutez une plante.</p>
         </div>
-
+        <p id="inventory-feedback" role="status" class="hidden bg-sage text-brand rounded-lg p-3 mb-4 text-sm font-medium"></p>
         <!-- Static preview cards. -->
         <div id="plant-grid" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 xl:grid-cols-3 gap-4">
-          <article class="bg-white border border-line rounded-card p-2.5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 min-w-0">
+          <!--<article class="bg-white border border-line rounded-card p-2.5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 min-w-0">
             <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full min-h-40 object-cover rounded-lg bg-sage" loading="lazy" />
             <div class="min-w-0 flex flex-col gap-1">
               <h3 class="font-semibold text-base wrap-break-word">Menthe Verte</h3>
@@ -249,7 +248,7 @@
               </div>
             </div>
           </article>
-          
+
           <article class="bg-white border border-line rounded-card p-2.5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 min-w-0">
             <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full min-h-40 object-cover rounded-lg bg-sage" loading="lazy" />
             <div class="min-w-0 flex flex-col gap-1">
@@ -279,7 +278,7 @@
               </div>
             </div>
           </article>
-          
+
           <article class="bg-white border border-line rounded-card p-2.5 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3 min-w-0">
             <img src="https://images.unsplash.com/photo-1618164436241-4473940d1f5c?auto=format&fit=crop&w=600&q=80" alt="" class="w-full h-full min-h-40 object-cover rounded-lg bg-sage" loading="lazy" />
             <div class="min-w-0 flex flex-col gap-1">
@@ -310,9 +309,8 @@
               </div>
             </div>
           </article>
-          
+          -->
         </div>
-        <p id="inventory-feedback" role="status" class="mt-3 text-sm"></p>
       </section>
       <footer class="lg:hidden mt-8 border-t border-line pt-4 text-xs text-brand/75">FloraDesk © 2026</footer>
     </main>

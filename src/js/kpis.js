@@ -1,6 +1,16 @@
 export function calculateKpis(plants) {
   const references = plants.length;
 
+  // const types = [];
+  
+  // plants.forEach(plant => {
+  //   if (!types.includes(plant.category)) {
+  //     types.push(plant.category);
+  //   }
+  // });
+  
+  // const references = types.length;
+  
   const criticalStock = plants.filter(plant => plant.quantity <= 5).length;
   
 
