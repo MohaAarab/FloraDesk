@@ -9,7 +9,6 @@ export async function getCoordinates(city) {
 
     const data = await response.json();
     if (!data.results || data.results.length === 0) throw new Error("Ville introuvable.");
-
     return data.results[0];
   } catch (error) {
     throw error;
@@ -25,7 +24,6 @@ export async function getWeather(latitude, longitude) {
     if (!response.ok) throw new Error("problem lore to chargement");
 
     const data = await response.json();
-
     return data.current;
   } catch (error) {
     throw error;

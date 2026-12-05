@@ -138,7 +138,6 @@ FloraDesk/
 ├── src/
 │   ├── assets/
 │   │   ├── imgs/
-│   │   └── icons/
 │   ├── css/
 │   │   └── input.css
 │   └── js/
