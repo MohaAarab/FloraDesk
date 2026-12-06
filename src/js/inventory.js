@@ -1,72 +1,56 @@
+import { state } from "./state.js";
+
 export async function getPlants() {
-    const response = await fetch("http://localhost:3000/plants");
-
-    if (!response.ok) {
-        throw new Error("Impossible de charger les plantes.");
-    }
-
-    const data = await response.json();
-
-    return data;
-}
-
-export async function addPlant(plant) {
-  const response = await fetch("http://localhost:3000/plants", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      ...plant,
-      quantity: Number(plant.quantity),
-      price: Number(plant.price.replace(",",".").trim())
-    })
-  });
+  const response = await fetch("./data/plants.json");
 
   if (!response.ok) {
-    throw new Error("Impossible d'ajouter la plante.");
+    throw new Error("Impossible de charger les plantes.");
   }
 
   const data = await response.json();
-  return data;
+
+  return data.plants;
 }
 
-export async function updatePlant(id, plant) {
-  const response = await fetch(`http://localhost:3000/plants/${id}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      ...plant,
-      quantity: Number(plant.quantity),
-      price: Number(plant.price.replace(",",".").trim())
-    })
+export function addPlant(plant) {
+  const newPlant = {
+    ...plant,
+    id: crypto.randomUUID(),
+    quantity: Number(plant.quantity),
+    price: Number(plant.price.replace(",", ".").trim())
+  };
+
+  state.plants.push(newPlant);
+
+  return newPlant;
+}
+
+export function updatePlant(id, plant) {
+  const existingPlant = getPlant(id);
+
+  Object.assign(existingPlant, {
+    ...plant,
+    id: existingPlant.id,
+    quantity: Number(plant.quantity),
+    price: Number(plant.price.replace(",", ".").trim())
   });
 
-  if (!response.ok) {
-    throw new Error("Impossible de modifier la plante.");
-  }
-
-  return await response.json();
+  return existingPlant;
 }
 
-export async function getPlant(id) {
-  const response = await fetch(`http://localhost:3000/plants/${id}`);
+export function getPlant(id) {
+  const plant = state.plants.find(p => p.id === id);
 
-  if (!response.ok) {
+  if (!plant) {
     throw new Error("Plante introuvable.");
   }
 
-  return await response.json();
+  return plant;
 }
 
-export async function deletePlant(id) {
-  const response = await fetch(`http://localhost:3000/plants/${id}`, {
-    method: "DELETE"
-  });
 
-  if (!response.ok) {
-    throw new Error("Impossible de supprimer la plante.");
-  }
+export function deletePlant(id) {
+  getPlant(id);
+
+  state.plants = state.plants.filter(p => p.id !== id);
 }

@@ -34,7 +34,7 @@ import { calculateTotalPages,paginatePlants } from "./pagination.js";
 async function init() {
   renderDate()
   try {
-    await refreshInventory();
+    await loadInventory();
   } catch (error) {
     console.error(error.message);
   }
@@ -55,7 +55,7 @@ close_btn.addEventListener("click", () => closePlantModal());
 const cancel_btn = document.querySelector("#btn-cancel-plant");
 cancel_btn.addEventListener("click", () => closePlantModal());
 
-async function handleFormSubmit(event) {
+function handleFormSubmit(event) {
   event.preventDefault();
   const save_btn = document.querySelector("#btn-save-plant")
   if (save_btn.disabled) return
@@ -77,12 +77,12 @@ async function handleFormSubmit(event) {
     const isEditing = state.editingId !== null;
 
     if (isEditing) {
-      await updatePlant(state.editingId, data);
+      updatePlant(state.editingId, data);
     } else {
-      await addPlant(data);
+       addPlant(data);
     }
 
-    await refreshInventory();
+     refreshInventory();
 
     state.editingId = null;
     event.target.reset();
@@ -111,10 +111,10 @@ function handleAddPlant() {
   openPlantModal();
 }
 
-async function handleEditPlant(id) {
+function handleEditPlant(id) {
   hideError();
   try {
-    const plant = await getPlant(id);
+    const plant =  getPlant(id);
 
     state.editingId = id;
 
@@ -129,7 +129,7 @@ async function handleEditPlant(id) {
   }
 }
 
-async function handleDeletePlant(id) {
+function handleDeletePlant(id) {
   const confirmed = confirm(
     "Voulez-vous vraiment supprimer cette plante ?"
   );
@@ -140,8 +140,8 @@ async function handleDeletePlant(id) {
   hideSuccess();
 
   try {
-    await deletePlant(id);
-    await refreshInventory();
+     deletePlant(id);
+     refreshInventory();
 
     showSuccess("Plante supprimée avec succès.");
 
@@ -170,14 +170,14 @@ document.querySelector("#plant-grid").addEventListener("click", (event) => {
   }
 });
 
-async function refreshInventory() {
+
+async function loadInventory() {
   hideError();
   showLoading();
+
   try {
     state.plants = await getPlants();
-    applyFilters();
-    const kpis = calculateKpis(state.plants);
-    renderKpis(kpis);
+    refreshInventory();
   } catch (error) {
     showError(error.message);
     throw error;
@@ -185,6 +185,16 @@ async function refreshInventory() {
     hideLoading();
   }
 }
+
+function refreshInventory() {
+  applyFilters();
+
+  const kpis = calculateKpis(state.plants);
+  renderKpis(kpis);
+}
+
+
+
 
 async function handleWeatherSearch(city) {
   const c = city.trim();
@@ -285,7 +295,7 @@ sort.addEventListener("change", (event) => {
 const retry_inventory = document.querySelector("#inventory-retry");
 retry_inventory.addEventListener("click", async () => {
   try {
-    await refreshInventory();
+    await loadInventory();
   } catch (error) {
     console.error(error.message);
   }
