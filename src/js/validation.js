@@ -1,14 +1,14 @@
-export function validateName(name) {
+function validateName(name) {
   const regex = /^\p{L}[a-zA-ZÀ-ÿ ]{2,}$/u;
   return regex.test(name.trim());
 }
 
-export function validateQuantity(quantity) {
+function validateQuantity(quantity) {
   const regex = /^[0-9]+$/;
   return regex.test(quantity.trim());
 }
 
-export function validatePrice(price) {
+function validatePrice(price) {
   const p = price.trim()
   const regex = /^\d+([.,]\d{,2})?$/;
   const test = regex.test(p);
@@ -16,24 +16,24 @@ export function validatePrice(price) {
   return test && Number(n) > 0
 }
 
-export function validateImg(img) {
+function validateImg(img) {
   let url = img.trim();
   const regex = /^https?:\/\/\S+$/;
 
   return url === "" || regex.test(url);
 }
 
-export function validateScientificName(scientificName) {
+function validateScientificName(scientificName) {
   let n = scientificName.trim();
   const regex = /^[\p{L} -]+$/u;
   return n = "" || regex.test(n);
 }
 
-export function validateCategory(category) {
+function validateCategory(category) {
   const categories = [
     "Aromatique",
     "Plante d'intérieur",
-    "Arbre fruitier",
+    "Arbrefruitier",
     "Succulente",
     "Plante ornementale"
   ];
@@ -41,7 +41,7 @@ export function validateCategory(category) {
   return categories.includes(category);
 }
 
-export function validateExposition(exposition) {
+function validateExposition(exposition) {
   const expositions = [
     "Plein soleil",
     "Mi-ombre",
@@ -52,7 +52,7 @@ export function validateExposition(exposition) {
   return expositions.includes(exposition);
 }
 
-export function validateWatering(watering) {
+function validateWatering(watering) {
   const options = [
     "Faible",
     "Modéré",

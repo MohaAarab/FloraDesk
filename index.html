@@ -111,7 +111,7 @@
         <!-- Weather widget -->
         <section id="weather" aria-labelledby="weather-title" class="xl:col-span-2 grid grid-cols-1 md:grid-cols-2 rounded-card overflow-hidden bg-peach">
           <div class="min-h-36 md:min-h-full bg-sage relative overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="" class="absolute inset-0 w-full h-full object-cover" />
+            <img src="src/assets/imgs/Météo.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
           </div>
           <div class="p-4 flex flex-col gap-3 text-brand">
             <h2 id="weather-title" class="text-base font-semibold">Météo agricole</h2>
@@ -453,22 +453,25 @@
     </dialog>
 
     <!-- Delete confirmation -->
-    <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-card bg-white text-brand p-6 shadow-xl backdrop:bg-black/40">
-      <div class="flex items-center gap-3 mb-3">
-        <span class="bg-red-50 text-danger rounded-full p-3"><i data-lucide="trash-2" class="size-5" aria-hidden="true"></i></span>
-        <h2 id="delete-title" class="text-lg font-semibold">Supprimer la plante ?</h2>
-      </div>
-      <p id="delete-description" class="text-brand/80">
-        Voulez-vous vraiment supprimer
-        <strong id="delete-plant-name">cette plante</strong>
-        de l’inventaire ? Cette action est irréversible.
-      </p>
-      <div class="flex flex-wrap justify-end gap-3 mt-6">
-        <button id="btn-cancel-delete" type="button" autofocus class="border border-line rounded-lg px-4 py-2.5 hover:bg-background">Annuler</button>
-        <button id="btn-confirm-delete" type="button" class="bg-danger text-white rounded-lg px-4 py-2.5 font-medium">Supprimer</button>
-      </div>
-    </dialog>
-
+    <dialog id="delete-dialog" aria-labelledby="delete-title" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6 backdrop:bg-black/50">
+            <h2 id="delete-title"class="text-xl font-bold text-slate-800">
+                Voulez-vous vraiment supprimer?
+            </h2>
+            <p class="text-sm text-muted mt-3">
+                Are you sure you want to delete
+                <strong id="delete-plant-name">cette plante</strong>?
+                 de l’inventaire ? Cette action est irréversible.
+            </p>
+            <div class="flex justify-end gap-3 mt-6">
+                <button id="cancel-delete" type="button" class="border border-gray-200 rounded-xl px-5 py-3 text-sm">
+                    Annuler
+                </button>
+                <button id="confirm-delete"type="button" class="bg-red-600 text-white rounded-xl px-5 py-3 text-sm">
+                   Supprimer
+                </button>
+            </div>
+        </dialog>
+    
     <!-- JavaScript modules will implement all interactions in the next tickets. -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>

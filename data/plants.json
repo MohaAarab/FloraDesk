@@ -1304,7 +1304,7 @@
       "category": "Plante d'intérieur",
       "exposition": "Lumière indirecte",
       "watering": "Fréquent",
-      "quantity": 808,
+      "quantity": 828,
       "price": 741,
       "image": "https://www.bys.cc",
       "id": "MxCtLnu"
@@ -1341,6 +1341,28 @@
       "price": 20,
       "image": "",
       "id": "o_jvEh6"
+    },
+    {
+      "id": "4f502dd3-78c1-4832-b234-1dfae3e491d6",
+      "name": "Lavande",
+      "scientificName": "Lavandula",
+      "category": "Aromatique",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 4,
+      "price": 35,
+      "image": ""
+    },
+    {
+      "id": "37305a8b-558d-4367-928c-a2121249e155",
+      "name": "Lavande",
+      "scientificName": "Lavandula",
+      "category": "Aromatique",
+      "exposition": "Plein soleil",
+      "watering": "Modéré",
+      "quantity": 4,
+      "price": 35,
+      "image": ""
     }
   ]
 }

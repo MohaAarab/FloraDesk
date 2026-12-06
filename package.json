@@ -6,8 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tailwindcss -i ./src/css/input.css -o ./dist/output.css --watch",
-    "build": "tailwindcss -i ./src/css/input.css -o ./dist/output.css --minify",
-    "api": "json-server --watch data/plants.json --port 3000"
+    "build": "tailwindcss -i ./src/css/input.css -o ./dist/output.css --minify"
   },
   "repository": {
     "type": "git",
@@ -23,7 +22,6 @@
   "homepage": "https://github.com/MohaAarab/FloraDesk#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "json-server": "^0.17.4",
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5"
   }
