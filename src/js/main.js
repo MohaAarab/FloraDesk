@@ -29,7 +29,14 @@ import { validateForm } from "./validation.js";
 import { calculateKpis } from "./kpis.js";
 import { getCoordinates, getWeather, getWeatherAdvice } from "./weather.js";
 import { filterPlants, searchPlants, sortPlants } from "./filters.js";
-import { calculateTotalPages,paginatePlants } from "./pagination.js";
+import { calculateTotalPages, paginatePlants } from "./pagination.js";
+import {
+  savePlants,
+  loadPlants,
+  saveCity,
+  loadCity
+} from "./storage.js";
+
 
 async function init() {
   renderDate()
@@ -40,6 +47,8 @@ async function init() {
   }
 
   try {
+    state.city = loadCity();
+    city.value= state.city
     await handleWeatherSearch(state.city);
   } catch (error) {
     console.error(error.message);
@@ -47,7 +56,10 @@ async function init() {
 }
 
 const add_btn = document.querySelector("#btn-add-plant");
-add_btn.addEventListener("click", () => handleAddPlant());
+add_btn.addEventListener("click", () => {
+  handleAddPlant()
+  refreshInventory()
+});
 
 const close_btn = document.querySelector("#btn-close-plant-dialog");
 close_btn.addEventListener("click", () => closePlantModal());
@@ -176,7 +188,7 @@ async function loadInventory() {
   showLoading();
 
   try {
-    state.plants = await getPlants();
+    state.plants =loadPlants() ?? await getPlants();
     refreshInventory();
   } catch (error) {
     showError(error.message);
@@ -187,6 +199,8 @@ async function loadInventory() {
 }
 
 function refreshInventory() {
+  savePlants(state.plants);
+
   applyFilters();
 
   const kpis = calculateKpis(state.plants);
@@ -210,6 +224,7 @@ async function handleWeatherSearch(city) {
     const advice = getWeatherAdvice(weather);
     renderWeather(weather, advice);
     state.city = c;
+    saveCity(state.city);
   } catch (error) {
     showWeatherError(error.message);
   } finally {
